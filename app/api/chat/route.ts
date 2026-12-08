@@ -9,7 +9,7 @@ import { getLanguageModel, type AISettings } from "@/lib/ai-providers"
 import { createSupabaseServerClient } from "@/lib/supabase/server"
 import { getStudentContextPrompt } from "@/lib/supabase/context"
 
-export const maxDuration = 30
+export const maxDuration = 60
 
 const ARIA_SYSTEM = `You are Aria, a warm, upbeat anime-style AI study companion.
 

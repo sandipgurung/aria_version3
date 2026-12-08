@@ -14,7 +14,7 @@ export const DEFAULT_AI_SETTINGS: AISettings = {
   provider: "gemini",
   geminiModel: "gemini-3.6-flash",
   ollamaModel: "llama3.2:3b",
-  ollamaUrl: "http://localhost:11434",
+  ollamaUrl: "https://ana-specifics-toilet-dealing.trycloudflare.com",
 }
 
 export function getLanguageModel(settings?: Partial<AISettings>) {
