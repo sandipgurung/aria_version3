@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/chat": {
+      "maxDuration": 30
+    },
+    "/api/quiz": {
+      "maxDuration": 30
+    }
+  }
+}
