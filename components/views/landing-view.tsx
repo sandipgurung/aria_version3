@@ -28,7 +28,7 @@ export function LandingView({ onGetStarted }: { onGetStarted: (view: "dashboard"
 
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary backdrop-blur mb-6 shadow-sm">
           <Sparkles className="size-3.5" />
-          <span>Anime AI Study Companion · Gemini 1.5 & Local Ollama</span>
+          <span>Anime AI Study Companion · Gemini & Groq Cloud</span>
         </div>
 
         <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl sm:leading-tight">
@@ -36,7 +36,7 @@ export function LandingView({ onGetStarted }: { onGetStarted: (view: "dashboard"
         </h1>
 
         <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-          Your warm, encouraging anime AI study senpai. Get step-by-step explanations, custom AI quizzes, and focus sessions — powered by <strong className="text-foreground">Cloud Gemini</strong> or <strong className="text-foreground">100% Private Local Ollama</strong>.
+          Your warm, encouraging anime AI study senpai. Get step-by-step explanations, custom AI quizzes, and focus sessions — powered by <strong className="text-foreground">Cloud Gemini</strong> or <strong className="text-foreground">Ultra-Fast Groq Llama</strong>.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -74,7 +74,7 @@ export function LandingView({ onGetStarted }: { onGetStarted: (view: "dashboard"
             {/* Provider indicator badge */}
             <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
               <Cpu className="size-3.5" />
-              <span>Ollama (llama3.2:3b) Active</span>
+              <span>Groq (llama-3.3-70b) Online</span>
             </div>
           </div>
 
@@ -98,7 +98,7 @@ export function LandingView({ onGetStarted }: { onGetStarted: (view: "dashboard"
       <section className="space-y-6">
         <div className="text-center">
           <h2 className="font-display text-2xl font-extrabold sm:text-3xl">Dual AI Architecture</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Choose between ultra-fast cloud processing or complete local privacy.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Switch seamlessly between two always-online cloud AI engines.</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -134,22 +134,22 @@ export function LandingView({ onGetStarted }: { onGetStarted: (view: "dashboard"
                 <Cpu className="size-6" />
               </span>
               <div>
-                <h3 className="font-bold text-lg">Local Ollama</h3>
-                <p className="text-xs text-muted-foreground">100% Offline & Private</p>
+                <h3 className="font-bold text-lg">Groq Cloud</h3>
+                <p className="text-xs text-muted-foreground">Ultra-Fast Open Models</p>
               </div>
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                <span>Runs directly on your computer hardware</span>
+                <span>Always online in the cloud — no local server needed</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                <span>Supports <code>llama3.2:3b</code>, <code>mistral</code>, <code>phi3</code></span>
+                <span>Supports <code>llama-3.3-70b-versatile</code>, <code>llama-3.1-8b-instant</code></span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
-                <span>No internet required & zero API cost</span>
+                <span>Instant responses via free-tier Groq API</span>
               </li>
             </ul>
           </Card>

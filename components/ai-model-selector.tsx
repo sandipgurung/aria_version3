@@ -3,21 +3,26 @@
 import { useState } from "react"
 import { useStudy } from "@/components/study-provider"
 import { Button } from "@/components/ui/button"
-import { Sparkles, Cpu, Settings2, Check, ExternalLink, HardDrive } from "lucide-react"
+import { Sparkles, Zap, Settings2, Check, Cloud } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+const GROQ_MODEL_PRESETS = [
+  "llama-3.3-70b-versatile",
+  "llama-3.1-8b-instant",
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "qwen/qwen3-32b",
+]
 
 export function AiModelSelector({ className }: { className?: string }) {
   const { aiSettings, updateAiSettings } = useStudy()
   const [openSettings, setOpenSettings] = useState(false)
-  const [ollamaUrl, setOllamaUrl] = useState(aiSettings.ollamaUrl)
-  const [ollamaModel, setOllamaModel] = useState(aiSettings.ollamaModel)
+  const [groqModel, setGroqModel] = useState(aiSettings.groqModel)
 
-  const isOllama = aiSettings.provider === "ollama"
+  const isGroq = aiSettings.provider === "groq"
 
   const saveSettings = () => {
     updateAiSettings({
-      ollamaUrl,
-      ollamaModel,
+      groqModel: groqModel.trim() || "llama-3.3-70b-versatile",
     })
     setOpenSettings(false)
   }
@@ -31,7 +36,7 @@ export function AiModelSelector({ className }: { className?: string }) {
           onClick={() => updateAiSettings({ provider: "gemini" })}
           className={cn(
             "flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all",
-            !isOllama
+            !isGroq
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
           )}
@@ -42,29 +47,32 @@ export function AiModelSelector({ className }: { className?: string }) {
 
         <button
           type="button"
-          onClick={() => updateAiSettings({ provider: "ollama" })}
+          onClick={() => updateAiSettings({ provider: "groq" })}
           className={cn(
             "flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all",
-            isOllama
+            isGroq
               ? "bg-emerald-600 text-white shadow-sm dark:bg-emerald-500"
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
           )}
         >
-          <Cpu className="size-3.5" />
-          <span>Local Ollama</span>
-          <span className="hidden text-[10px] opacity-80 sm:inline">({aiSettings.ollamaModel})</span>
+          <Zap className="size-3.5" />
+          <span>Groq</span>
+          <span className="hidden text-[10px] opacity-80 sm:inline">({aiSettings.groqModel})</span>
         </button>
       </div>
 
       {/* Settings Modal Toggle */}
-      {isOllama && (
+      {isGroq && (
         <Button
           type="button"
           variant="outline"
           size="icon"
-          onClick={() => setOpenSettings(true)}
+          onClick={() => {
+            setGroqModel(aiSettings.groqModel)
+            setOpenSettings(true)
+          }}
           className="size-8 rounded-xl border-border/70 bg-card/80 shadow-sm"
-          title="Configure Local Ollama settings"
+          title="Configure Groq model settings"
         >
           <Settings2 className="size-4" />
         </Button>
@@ -76,8 +84,8 @@ export function AiModelSelector({ className }: { className?: string }) {
           <div className="w-full max-w-md space-y-4 rounded-3xl border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <HardDrive className="size-5 text-emerald-500" />
-                <h3 className="font-extrabold text-lg">Local Ollama Setup</h3>
+                <Cloud className="size-5 text-emerald-500" />
+                <h3 className="font-extrabold text-lg">Groq Cloud Setup</h3>
               </div>
               <button
                 onClick={() => setOpenSettings(false)}
@@ -88,44 +96,39 @@ export function AiModelSelector({ className }: { className?: string }) {
             </div>
 
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Connect to your locally hosted LLM via Ollama. Make sure Ollama is installed and running on your machine.
+              Groq runs ultra-fast open-source LLMs in the cloud — always online with no local setup required.
             </p>
 
             <div className="space-y-3">
               <div>
                 <label className="mb-1 block text-xs font-bold text-foreground/80">
-                  Ollama Base URL
+                  Groq Model Name
                 </label>
                 <input
                   type="text"
-                  value={ollamaUrl}
-                  onChange={(e) => setOllamaUrl(e.target.value)}
-                  placeholder="http://localhost:11434"
+                  value={groqModel}
+                  onChange={(e) => setGroqModel(e.target.value)}
+                  placeholder="llama-3.3-70b-versatile"
                   className="w-full rounded-2xl border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-bold text-foreground/80">
-                  Ollama Model Name
-                </label>
-                <input
-                  type="text"
-                  value={ollamaModel}
-                  onChange={(e) => setOllamaModel(e.target.value)}
-                  placeholder="llama3.2:3b"
-                  className="w-full rounded-2xl border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-                />
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Examples: <code className="rounded bg-muted px-1 py-0.5">llama3.2:3b</code>, <code className="rounded bg-muted px-1 py-0.5">llama3.2</code>, <code className="rounded bg-muted px-1 py-0.5">mistral</code>, <code className="rounded bg-muted px-1 py-0.5">phi3</code>
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs text-emerald-700 dark:text-emerald-300">
-                <p className="font-semibold">Quick Command to Run Ollama:</p>
-                <code className="mt-1 block rounded bg-background/80 px-2 py-1 font-mono text-[11px] text-foreground">
-                  ollama run llama3.2:3b
-                </code>
+              <div className="flex flex-wrap gap-1.5">
+                {GROQ_MODEL_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setGroqModel(preset)}
+                    className={cn(
+                      "rounded-xl border px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                      groqModel === preset
+                        ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                        : "border-border/70 bg-secondary/40 text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {preset}
+                  </button>
+                ))}
               </div>
             </div>
 

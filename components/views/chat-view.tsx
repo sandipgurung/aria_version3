@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport, type UIMessage } from "ai"
@@ -22,10 +22,15 @@ const SUGGESTIONS = [
 
 export function ChatView() {
   const { aiSettings, user } = useStudy()
+  const transport = useMemo(
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+      }),
+    [],
+  )
   const { messages, setMessages, sendMessage, status, stop, error, regenerate } = useChat({
-    transport: new DefaultChatTransport({
-      api: "/api/chat",
-    }),
+    transport,
   })
   const [input, setInput] = useState("")
   const [loadingHistory, setLoadingHistory] = useState(false)
@@ -64,7 +69,8 @@ export function ChatView() {
     return () => {
       cancelled = true
     }
-  }, [user, setMessages])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user])
 
   async function clearHistory() {
     setMessages([])

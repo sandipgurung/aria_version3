@@ -1,37 +1,40 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google"
 import { createOpenAI } from "@ai-sdk/openai"
+import type { LanguageModel } from "ai"
 
-export type AIProvider = "gemini" | "ollama"
+export type AIProvider = "gemini" | "groq"
 
 export interface AISettings {
   provider: AIProvider
   geminiModel: string
-  ollamaModel: string
-  ollamaUrl: string
+  groqModel: string
 }
 
 export const DEFAULT_AI_SETTINGS: AISettings = {
   provider: "gemini",
   geminiModel: "gemini-3.6-flash",
-  ollamaModel: "llama3.2:3b",
-  ollamaUrl: "https://ana-specifics-toilet-dealing.trycloudflare.com",
+  groqModel: "llama-3.3-70b-versatile",
 }
 
-export function getLanguageModel(settings?: Partial<AISettings>) {
+export function getLanguageModel(settings?: Partial<AISettings>): LanguageModel {
   const provider = settings?.provider || DEFAULT_AI_SETTINGS.provider
 
-  if (provider === "ollama") {
-    const rawUrl = settings?.ollamaUrl || DEFAULT_AI_SETTINGS.ollamaUrl
-    const cleanUrl = rawUrl.trim().replace(/\/$/, "")
-    const baseURL = cleanUrl.endsWith("/v1") ? cleanUrl : `${cleanUrl}/v1`
-    const modelName = settings?.ollamaModel || DEFAULT_AI_SETTINGS.ollamaModel
+  if (provider === "groq") {
+    const modelName = settings?.groqModel || DEFAULT_AI_SETTINGS.groqModel
+    const apiKey = process.env.GROQ_API_KEY
 
-    const ollama = createOpenAI({
-      baseURL,
-      apiKey: "ollama",
+    if (!apiKey) {
+      throw new Error(
+        "Missing Groq API Key. Please ensure GROQ_API_KEY is defined in your environment variables."
+      )
+    }
+
+    const groq = createOpenAI({
+      baseURL: "https://api.groq.com/openai/v1",
+      apiKey,
     })
 
-    return ollama.chat(modelName)
+    return groq.chat(modelName) as unknown as LanguageModel
   }
 
   // Gemini provider
@@ -46,5 +49,5 @@ export function getLanguageModel(settings?: Partial<AISettings>) {
     apiKey: apiKey,
   })
 
-  return google(modelName)
+  return google(modelName) as unknown as LanguageModel
 }

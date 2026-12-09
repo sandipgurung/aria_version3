@@ -93,8 +93,8 @@ export async function POST(req: Request) {
         onError: (error) => {
           console.log("[Aria] Chat route stream error:", error instanceof Error ? error.message : String(error))
           const msg = error instanceof Error ? error.message : String(error)
-          if (aiSettings?.provider === "ollama" && (msg.includes("fetch failed") || msg.includes("ECONNREFUSED"))) {
-            return `Could not connect to Ollama at ${aiSettings.ollamaUrl || "http://localhost:11434"}. Make sure Ollama is running ('ollama run ${aiSettings.ollamaModel || "llama3.2:3b"}')!`
+          if (aiSettings?.provider === "groq" && (msg.includes("401") || msg.toLowerCase().includes("api key"))) {
+            return "Invalid or missing Groq API key. Please check GROQ_API_KEY in your environment variables."
           }
           return msg
         },
@@ -102,8 +102,8 @@ export async function POST(req: Request) {
     })
   } catch (err) {
     const errorMsg = err instanceof Error ? err.message : String(err)
-    if (aiSettings?.provider === "ollama" && (errorMsg.includes("fetch failed") || errorMsg.includes("ECONNREFUSED"))) {
-      throw new Error(`Could not connect to Ollama at ${aiSettings.ollamaUrl || "http://localhost:11434"}. Please start Ollama with 'ollama run ${aiSettings.ollamaModel || "llama3.2:3b"}' or check server URL.`)
+    if (aiSettings?.provider === "groq" && (errorMsg.includes("401") || errorMsg.toLowerCase().includes("api key"))) {
+      throw new Error("Invalid or missing Groq API key. Please check GROQ_API_KEY in your environment variables.")
     }
     throw err
   }

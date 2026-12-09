@@ -84,6 +84,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem("aria_ai_settings")
       if (saved) {
         const parsed = JSON.parse(saved)
+        if (parsed.provider === "ollama") {
+          parsed.provider = "groq"
+        }
         setAiSettings((prev) => ({ ...prev, ...parsed }))
       }
     } catch {}
