@@ -13,7 +13,7 @@ export interface AISettings {
 export const DEFAULT_AI_SETTINGS: AISettings = {
   provider: "gemini",
   geminiModel: "gemini-3.5-flash-lite",
-  groqModel: "llama-3.3-70b-versatile",
+  groqModel: "gpt-oss-120b",
 }
 
 export function getLanguageModel(settings?: Partial<AISettings>): LanguageModel {
