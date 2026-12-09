@@ -102,9 +102,13 @@ export async function POST(req: Request) {
     })
   } catch (err) {
     const errorMsg = err instanceof Error ? err.message : String(err)
+    console.error("[Aria] Chat route error:", errorMsg)
     if (aiSettings?.provider === "groq" && (errorMsg.includes("401") || errorMsg.toLowerCase().includes("api key"))) {
-      throw new Error("Invalid or missing Groq API key. Please check GROQ_API_KEY in your environment variables.")
+      return new Response(
+        "Invalid or missing Groq API key. Please check GROQ_API_KEY in your environment variables.",
+        { status: 500 }
+      )
     }
-    throw err
+    return new Response(errorMsg, { status: 500 })
   }
 }

@@ -12,7 +12,7 @@ export interface AISettings {
 
 export const DEFAULT_AI_SETTINGS: AISettings = {
   provider: "gemini",
-  geminiModel: "gemini-3.6-flash",
+  geminiModel: "gemini-2.5-flash",
   groqModel: "llama-3.3-70b-versatile",
 }
 
