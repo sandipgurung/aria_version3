@@ -87,8 +87,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         if (parsed.provider === "ollama") {
           parsed.provider = "groq"
         }
-        if (parsed.geminiModel === "gemini-3.6-flash") {
-          parsed.geminiModel = "gemini-2.5-flash"
+        if (parsed.geminiModel === "gemini-3.6-flash" || parsed.geminiModel === "gemini-2.5-flash") {
+          parsed.geminiModel = "gemini-3.5-flash-lite"
         }
         setAiSettings((prev) => ({ ...prev, ...parsed }))
       }
